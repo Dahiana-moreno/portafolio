@@ -1,32 +1,81 @@
-
-nav{
+/* nav.navbar: gana a la regla .navbar { position: relative } de Bootstrap */
+nav.navbar {
   position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
   background-color: #000000;
-  opacity: 85%;
-
-
+  width: 100%;
 }
 
-     nav a {
-      color: #FAF3E1;
-      padding: 14px 20px;
-      text-decoration: none;
-      text-align: center;
-      
-  }
-  nav a:hover {
-    color: #FF6D1F;
-    
-    
+nav a {
+  color: #FAF3E1;
+  padding: 14px 20px;
+  text-decoration: none;
+  text-align: center;
 }
 
-  /* Estilo específico para el primer elemento de la barra de navegación */
-  nav a:first-child {
-      font-size: 32px; 
-      padding: 16px 294px 16px 24px; 
-    
-  }
+nav a:hover {
+  color: #FF6D1F;
+}
+
+/* Estilo específico para el primer elemento de la barra de navegación */
+.nav-logo {
+  font-size: 32px; 
+  padding: 16px 294px 16px 24px; 
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: space-around;
+  width: 50%;
+}
+
+
  .secciones {
   width: 60%;
 
  }
+
+.menu-toggle {
+  display: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+ /* Estilos para dispositivos móviles */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    background-color: #000000;
+  }
+
+  .nav-links.open {
+    display: flex;
+    position: relative;
+  }
+
+  nav a:first-child {
+    padding: 16px 20px;
+  }
+}
