@@ -51,14 +51,11 @@ const Home = () => {
               <div className="skillIcons">
                 <img src="/tech/typescript.svg" alt="TypeScript" title="TypeScript" />
                 <img src="/tech/react.svg" alt="React" title="React" />
-                <img src="/tech/html5.svg" alt="HTML" title="HTML" />
-                <img src="/tech/css3.svg" alt="CSS" title="CSS" />
               </div>
               <ul>
                 <li className="lista">TypeScript.</li>
                 <li className="lista">React.</li>
                 <li className="lista">Zustand y TanStack Query.</li>
-                <li className="lista">HTML y CSS.</li>
               </ul>
             </div>
 
@@ -89,11 +86,13 @@ const Home = () => {
                 <img src="/tech/microsoftsqlserver.svg" alt="SQL Server" title="SQL Server" />
                 <img src="/tech/postgresql.svg" alt="PostgreSQL" title="PostgreSQL" />
                 <img src="/tech/mysql.svg" alt="MySQL" title="MySQL" />
+                <img src="/tech/mongodb.svg" alt="MongoDB" title="MongoDB" />
               </div>
               <ul>
                 <li className="lista">SQL Server.</li>
                 <li className="lista">PostgreSQL.</li>
                 <li className="lista">MySQL.</li>
+                <li className="lista">MongoDB.</li>
                 <li className="lista">Procedimientos almacenados y vistas.</li>
               </ul>
             </div>
