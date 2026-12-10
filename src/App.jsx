@@ -5,6 +5,8 @@ import ProjectCard from './projects/CardValidation.jsx';
 import ProjectGot from './projects/Got.jsx';
 import ProjectMdLinks from './projects/MdLinks.jsx';
 import Projectevento from './projects/Events.jsx';
+import ProjectGym from './projects/NfgGym.jsx';
+
 
 
 import './App.css'
@@ -23,9 +25,10 @@ function App() {
     <Route path='/got' element={<ProjectGot />}/>
     <Route path='/mdlinks' element={<ProjectMdLinks />} />
     <Route path='/events' element={<Projectevento />}/>
+    <Route path='/nfgGym' element={<ProjectGym />}/>
   </Routes>
  </Router>
- <footer>©2024 DayCode. Todos los derechos reservados</footer>
+ <footer>© {new Date().getFullYear()} July Dayana Becerra. Todos los derechos reservados</footer>
 
     </>
   )

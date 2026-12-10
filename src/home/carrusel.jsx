@@ -6,6 +6,7 @@ import cardLunch from "../img/cardValidation.jpeg"
 import got from "../img/casajuegotronos.jpeg"
 import events from "../img/events.jpeg"
 import mdlink from "../img/mdLinks.jpeg"
+import gym from "../img/nfg.png"
 const Carrusel = () => {
 
   return(
@@ -47,7 +48,7 @@ const Carrusel = () => {
       </Carousel.Item>
 
       <Carousel.Item>
-        <div className="imgae-container">
+        <div className="image-container">
           <img src={mdlink} alt="" className="imgProjects" />
           <div className="columns">
             <div className="column1">
@@ -66,7 +67,7 @@ const Carrusel = () => {
 
 
       <Carousel.Item>
-        <div className="iamge-container">
+        <div className="image-container">
           <img src={events} alt="" className="imgProjects" />
           <div className="columns">
             <div className="column1">
@@ -81,7 +82,26 @@ const Carrusel = () => {
           <h4>Eventos</h4>
         </div>
       </Carousel.Item>
-      
+
+      <Carousel.Item>
+      <div className="image-container">
+        <img src={gym} alt="" className='imgProjects'/>
+        <div className="columns">
+          <div className="column1">
+            <a href="/nfgGym" className='links-Button'>De que trata</a>
+          </div>
+          <div className="column2">
+            <a href="https://nfcgym.vercel.app" className="links-Button">Visitar sitio</a>
+          </div>
+        </div>
+      </div>
+      <div className="text-below">
+        <h4>Sistema de Gestión para Gimnasio
+
+</h4>
+      </div>
+      </Carousel.Item>
+   
 
     </Carousel>
     </>

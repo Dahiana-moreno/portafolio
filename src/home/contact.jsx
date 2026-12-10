@@ -1,45 +1,40 @@
-import { useState } from "react";
-
+import React, { useRef } from "react";
+//import { useForm, SubmitHandler} from "react-hook-form"
+import emailjs from '@emailjs/browser';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const form = useRef();
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = (e) => {
+  const sendEmail = (e) => {
     e.preventDefault();
-    console.log("Formulario enviado", formData);
-    setFormData({
-      name: "",
-      email: "",
-      message: "",
-    });
-    // Aquí puedes agregar un feedback al usuario si es necesario
+
+    emailjs
+      .sendForm('service_vc472mv', 'template_h5qfpkn', form.current, {
+        publicKey: 'QMmXCF9_ayIGnL2Ax',
+      })
+      .then(
+        () => {
+          alert('¡Mensaje enviado con exito!');
+          form.current.reset(); // Borra los datos del formulario
+
+
+        },
+        (error) => {
+          console.log('FAILED...', error.text);
+        },
+      );
   };
 
   return (
     <>
-      <form onSubmit={handleSubmit} action="https://formsubmit.co/darminweblocal00@gmail.com" method="POST">
-        <div className="columns">
+    <form ref={form} onSubmit={sendEmail}>
+      <div className="columns">
           <div className="column1">
             <div className="form-group">
               <label htmlFor="name">Nombre</label>
               <input 
                 type="text"
-                id="name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
+                name="user_name"
                 required
               />
             </div>
@@ -49,10 +44,7 @@ const Contact = () => {
               <label htmlFor="email">Email</label>
               <input 
                 type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
+                name="user_email"
                 required        
               />
             </div>
@@ -61,15 +53,10 @@ const Contact = () => {
         <div className="form-group">
           <label htmlFor="message">Mensaje</label>
           <textarea 
-            name="message"
-            id="message"
-            value={formData.message}
-            onChange={handleChange}
+            name="message"          
             required 
           />
         </div>
-        <input type="hidden" name="_subject" value="New submission!" />
-        <input type="hidden" name="_captcha" value="false" />
         <button type="submit" className="btn-form">Enviar Mensaje</button>
       </form>
     </>
